@@ -135,7 +135,6 @@ namespace LAB12
             if (result == DialogResult.Yes)
             {
                 contacts.Remove(selected);
-                bindingSource.ResetBindings(false);
                 labelStatus.Text = "Контакт удалён. Всего: " + contacts.Count;
             }
         }
