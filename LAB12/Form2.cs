@@ -86,6 +86,26 @@ namespace LAB12
                 );
                 return;
             }
+            if (string.IsNullOrWhiteSpace(textBoxCity.Text))
+            {
+                MessageBox.Show(
+                    "Введите название города.",
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(textBoxPhone.Text))
+            {
+                MessageBox.Show(
+                    "Введите номер телефона.",
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+                return;
+            }
 
             NewContact = new Contact
             {

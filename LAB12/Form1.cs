@@ -87,27 +87,21 @@ namespace LAB12
 
         private void buttonDetails_Click(object sender, EventArgs e)
         {
-            if (dataGridViewContacts.CurrentRow == null)
+            Contact contact = bindingSource.Current as Contact;
+
+            if (contact == null)
             {
                 MessageBox.Show(
-                    "Выберите контакт в таблице",
-                    "Внимание",
+                    "Сначала выберите контакт",
+                    "Подсказка",
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
+                    MessageBoxIcon.Information
                 );
                 return;
             }
 
-            Contact selected = (Contact)dataGridViewContacts.CurrentRow.DataBoundItem;
-
-            MessageBox.Show(
-                "Имя: " + selected.Name + "\n" +
-                "Город: " + selected.City + "\n" +
-                "Телефон: " + selected.Phone,
-                "Подробности",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-            );
+            Details detailsForm = new Details(contact);
+            detailsForm.Show();
         }
 
         private void buttonDelete_Click(object sender, EventArgs e)
